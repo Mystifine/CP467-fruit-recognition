@@ -5,8 +5,7 @@ from sklearn.preprocessing import StandardScaler, FunctionTransformer;
 from sklearn.compose import ColumnTransformer;
 
 # fraction of fruit pixels in a colour band needed to claim that fruit
-# (starting guesses, tune them on DEV only, see the snippet below)
-THRESHOLDS = {"banana_yellow": 0.5, "orange_orange": 0.5};
+THRESHOLDS = {"banana_yellow": 0.65, "orange_orange": 0.7};
 def hsv_rule(red, orange, yellow, green):
   # the inputs are the fractions of fruit pixels in each hue band
   # rules are checked in order: first match wins

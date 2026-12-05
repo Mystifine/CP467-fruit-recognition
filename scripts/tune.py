@@ -12,7 +12,7 @@ K_VALUES = [1, 3, 5, 7, 9, 11, 15, 21, 25, 31, 41, 51, 61, 81]; # k values to tr
 SHAPE_WEIGHTS = [0.01, 0.03, 0.1, 0.3, 1, 3, 10]; # how much the 3 shape column contribute / weigh
 
 def cv_score(model, X, labels, groups, cv):
-  # 5 fold cross validation have 5 sets, pick one for training and the rest for validation
+  # 4 fold cross validation grouped by variety, train on 3 folds and validate on the 4th
   # this is done on dev
   scores = cross_val_score(model, X, labels, groups=groups, cv=cv, scoring="f1_macro");
   return scores.mean(), scores.std();
@@ -65,7 +65,7 @@ def main():
     json.dump(best, f, indent=2);
 
   # save scores
-  with open(RESULTS_DIR / "cv_results.cv", "w", newline="") as f:
+  with open(RESULTS_DIR / "cv_results.csv", "w", newline="") as f:
     writer = csv.writer(f);
     writer.writerow(["method", "k", "shape_weight", "mean_f1", "std_f1"]);
     for row in rows:
@@ -82,7 +82,7 @@ def main():
   plt.plot(K_VALUES, color_scores, marker="o", label="KNN color");
   plt.plot(K_VALUES, shape_scores, marker="o", label="KNN color + shape (weight " + str(best_shape[2]) + ")");
   plt.xlabel("K (number of neighbours)");
-  plt.ylabel("mean macro-F1 (5-fold CV on dev)");
+  plt.ylabel("mean macro-F1 (4-fold variety-grouped CV on dev)");
   plt.legend();
   FIGURES_DIR.mkdir(parents=True, exist_ok=True);
   plt.savefig(FIGURES_DIR / "cv_k_curve.png", dpi=150);
