@@ -46,6 +46,7 @@ def main():
   # metrics table
   RESULTS_DIR.mkdir(exist_ok=True);
   FIGURES_DIR.mkdir(parents=True, exist_ok=True);
+  reports = [];
   with open(RESULTS_DIR / "metrics.csv", "w", newline="") as f:
     writer = csv.writer(f);
     writer.writerow(["method", "accuracy", "macro_precision", "macro_recall", "macro_f1",
@@ -58,8 +59,13 @@ def main():
                        round(precision, 4), round(recall, 4), round(f1, 4),
                        round(predict_ms[name], 4), round(extract_ms, 4),
                        round(predict_ms[name] + extract_ms, 4)]);
+      report = classification_report(y, preds[name], labels=CLASSES, zero_division=0);
       print("-----", name, "-----");
-      print(classification_report(y, preds[name], labels=CLASSES, zero_division=0));
+      print(report);
+      reports.append("----- " + name + " -----\n" + report);
+
+  with open(RESULTS_DIR / "test_report.txt", "w") as f:
+    f.write("\n".join(reports));
 
   # one confusion matrix per method
   for name in METHODS:
@@ -77,7 +83,7 @@ def main():
       writer.writerow([test["path"][i], y[i], preds["hsv_rules"][i],
                        preds["knn_color"][i], preds["knn_color_shape"][i]]);
 
-  print("saved metrics.csv, test_predictions.csv and 3 confusion matrices");
+  print("saved metrics.csv, test_report.txt, test_predictions.csv and 3 confusion matrices");
 
 
 if __name__ == "__main__":

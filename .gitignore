@@ -1,3 +1,4 @@
 data/fruits-360_100x100
 .venv/
 .DS_Store
+__pycache__/

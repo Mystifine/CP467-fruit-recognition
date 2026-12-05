@@ -8,14 +8,11 @@ KERNEL = np.ones((5, 5), np.uint8)
 
 
 
-def load_image(path): #read image then resize it 
+def load_image(path): #read image then resize it
+    img = cv2.imread(str(path))
+    if img is None:
+        raise FileNotFoundError(f"Image not found at path: {path}")
 
-    
-    if path is not None: 
-        img = cv2.imread(str(path))
-        if img is None:
-            raise NotImplementedError(f"Image not found at path: {path}")
-        
     return cv2.resize(img, (IMG_SIZE, IMG_SIZE), interpolation=cv2.INTER_AREA)
    
 

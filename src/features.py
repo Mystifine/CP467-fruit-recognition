@@ -77,9 +77,9 @@ def hue_fractions(hsv, mask):
         return np.zeros(4)
 
     # Count pixels in each colour range
-    red = np.sum((fruit_pixels < 10) | (fruit_pixels >= 160))
-    orange = np.sum((fruit_pixels >= 10) & (fruit_pixels <= 21))
-    yellow = np.sum((fruit_pixels >= 22) & (fruit_pixels <= 34))
+    red = np.sum((fruit_pixels < 4) | (fruit_pixels >= 160))
+    orange = np.sum((fruit_pixels >= 4) & (fruit_pixels <= 17))
+    yellow = np.sum((fruit_pixels >= 18) & (fruit_pixels <= 34))
     green = np.sum((fruit_pixels >= 35) & (fruit_pixels <= 84))
 
     # Calculate the fraction of each colour
